@@ -47,6 +47,12 @@ Codex can lead a team through the existing orchestrator, and Dot shows its steps
 
 The connector retains checks against duplicate submissions and against returning the wrong saved result. Permission requests still use the Workbench interface. The agents keep their existing project permissions; this connection grants no general access to other machines.
 
+Dot also provides an overview of recurring workflows: source dates, schedules, recent runs and the limits reported by each integration. Missing or old evidence stays visible. Reading this overview does not start an agent, and retained run history does not prove that a workflow is healthy now.
+
+For Care research and Paperless analysis, I can request an existing native run through Dot. A preview describes the effect before the explicit start, and the original request receipt is checked if delivery is uncertain. This preserves the workflows’ model policies and allowances. Dot does not provide general schedule editing, blanket pause controls, document approvals or infrastructure administration.
+
+The overview and preview were checked through the cloud connector on 3 December 2026. Start and lost-reply handling were tested against isolated native stores; production research was not launched just to exercise the connector.
+
 ## The console
 
 The console gives me four ways to return to the work.
