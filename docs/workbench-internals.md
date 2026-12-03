@@ -41,7 +41,11 @@ A private MCP connector reaches the existing Workbench task broker through an ou
 
 On 3 December 2026, I tested a website change through Dot with my Mac switched off: Workbench completed the change, committed it and published it. This was my end-to-end usage check; it was separate from the connector's automated checks.
 
-The current connector starts single-agent Codex assignments in the personal project. It exposes only tasks created through that connector, with checks against duplicate submissions and against returning the wrong saved result. It does not expose a model selector, team orchestration or general access to other machines. Codex retains the project's existing tools and permissions; other Workbench agent connections remain available through their existing interfaces.
+The connector now exposes the approved Workbench projects, the native model catalog and existing assignments, including tasks started on the website. New Codex tasks default to the latest available Sol model with High reasoning effort; other advertised models can be selected explicitly. Existing tasks keep their model until I request a change.
+
+Codex can lead a team through the existing orchestrator, and Dot shows its steps and combined result. Version-checked pause and resume support continuing unfinished team work. Claude requires an explicit purpose and model for each single request; Codex does not automatically delegate to it. Gemini keeps its existing consultant restrictions and supplied-text review role in teams.
+
+The connector retains checks against duplicate submissions and against returning the wrong saved result. Permission requests still use the Workbench interface. The agents keep their existing project permissions; this connection grants no general access to other machines.
 
 ## The console
 

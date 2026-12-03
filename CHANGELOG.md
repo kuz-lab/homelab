@@ -6,7 +6,7 @@ How the lab has changed, month by month. Entries describe what was done at the t
 
 ## December 2026
 
-- Connected Dot as a conversational entry point for personal Workbench tasks, with progress checks, saved results and follow-ups. The connector currently delegates to Codex. I tested a website change through to commit and publication with my Mac switched off. [How Dot connects](docs/workbench-internals.md#dot-as-a-conversational-entry-point)
+- Connected Dot as a conversational entry point for personal Workbench tasks, with progress checks, saved results and follow-ups. Expanded it to project and model selection, Codex team assignments, and continuation of existing tasks. New Codex tasks default to the latest Sol High; other agents keep their existing restrictions. I tested a website change through to commit and publication with my Mac switched off. [How Dot connects](docs/workbench-internals.md#dot-as-a-conversational-entry-point)
 
 ## November 2026
 
