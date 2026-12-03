@@ -4,6 +4,10 @@ How the lab has changed, month by month. Entries describe what was done at the t
 
 [Back to the overview](README.md)
 
+## December 2026
+
+- Connected Dot as a conversational entry point for personal Workbench tasks, with progress checks, saved results and follow-ups. The connector currently delegates to Codex. I tested a website change through to commit and publication with my Mac switched off. [How Dot connects](docs/workbench-internals.md#dot-as-a-conversational-entry-point)
+
 ## November 2026
 
 - Added a server-side task queue to Workbench (AI agent harness), with priorities and scheduled starts. Larger assignments can now use a small team of agents, with planning, separate tasks and a combined result. The private website brings assignments, chats, history and automation runs together. [How Workbench works](docs/workbench-internals.md)

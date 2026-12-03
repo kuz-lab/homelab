@@ -48,6 +48,8 @@ Most of the early setup was manual, working from project documentation and commu
 
 Workbench is where I use AI agents for my projects and recurring tasks. It runs on a dedicated VM, with a web console and integrations I build with AI coding tools. I can submit work, follow its progress and return to the results without keeping my Mac open.
 
+Dot gives me a single conversational entry point for personal tasks: I can ask for work, check the result and continue the same assignment without opening a website chat. Workbench carries out the task on the server, including when my Mac is switched off. The web console remains available for progress, history and the wider set of agent controls. [How Dot connects](docs/workbench-internals.md#dot-as-a-conversational-entry-point)
+
 I use it to organise documents in Paperless, review receipts and budgets, research products and understand security reports. Larger assignments can be split between agents and brought back as one result.
 
 Codex and Claude are the main working agents; Gemini also helps review material. Separate adapters let me try other assistants through the same console. This is the part I keep developing: how agents share work, use project context and carry longer tasks through to a useful result.

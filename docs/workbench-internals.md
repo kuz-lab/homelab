@@ -33,6 +33,16 @@ The diagram shows two routes through recurring work. Some jobs use ordinary proc
 
 Applications such as Paperless and Actual remain responsible for their own records. The website brings their results together without replacing those applications.
 
+## Dot as a conversational entry point
+
+Dot lets me give Workbench a personal assignment, check its progress, retrieve the saved result and send a follow-up in the same conversation. I can use it as my usual entry point instead of opening a separate website chat for each request. The web console still provides the broader views and controls described below.
+
+A private MCP connector reaches the existing Workbench task broker through an outbound secure tunnel running on an always-on server. Workbench executes the assignment and keeps its native conversation and result. My Mac and its desktop app are outside this execution path.
+
+On 3 December 2026, I tested a website change through Dot with my Mac switched off: Workbench completed the change, committed it and published it. This was my end-to-end usage check; it was separate from the connector's automated checks.
+
+The current connector starts single-agent Codex assignments in the personal project. It exposes only tasks created through that connector, with checks against duplicate submissions and against returning the wrong saved result. It does not expose a model selector, team orchestration or general access to other machines. Codex retains the project's existing tools and permissions; other Workbench agent connections remain available through their existing interfaces.
+
 ## The console
 
 The console gives me four ways to return to the work.
