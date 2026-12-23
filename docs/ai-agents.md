@@ -11,7 +11,7 @@ AI coding agents help maintain the lab and its private website, and run a set of
 | **Origin** | Third-party application, self-hosted | Built for this lab with AI coding tools |
 | **Access to the lab** | Through a gateway | Selected applications only, no server administration |
 
-Claude does most of the work. Codex and Gemini mainly provide second opinions.
+Among the agents, Claude is the main one. Codex and Gemini mainly provide second opinions.
 
 ## Access to the lab
 
@@ -37,3 +37,7 @@ flowchart LR
 
 - Important work is checked by a model from a different vendor.
 - Models that analyse documents or release notes have no access to tools. Ordinary code checks their answer before anything is changed.
+
+## Who does what
+
+The owner designs the setup, decides what changes and sets the limits for access. AI agents write most of the custom code and documentation and carry out many of the changes. Responsibility for the running system stays with the owner.
