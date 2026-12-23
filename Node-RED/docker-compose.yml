@@ -1,10 +1,12 @@
+# Simplified example. Set an exact image version instead of tracking "latest".
 services:
   nodered:
-    image: nodered/node-red:latest
+    image: nodered/node-red:${NODERED_VERSION:?set an exact version}
     container_name: nodered
     restart: unless-stopped
     ports:
-      - "1880:1880"
+      # Local access only. Set up adminAuth before opening the editor to a network.
+      - "127.0.0.1:1880:1880"
     environment:
       - TZ=Europe/Berlin
     volumes:

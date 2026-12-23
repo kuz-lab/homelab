@@ -2,7 +2,7 @@
 # The admin API is not published to the host.
 services:
   caddy:
-    image: ghcr.io/caddybuilds/caddy-cloudflare:latest
+    image: ghcr.io/caddybuilds/caddy-cloudflare:${CADDY_VERSION:?set an exact version}
     container_name: caddy
     restart: unless-stopped
     env_file:

@@ -16,7 +16,7 @@ services:
       - --plugin-dir=/var/lib/influxdb3/plugins
       - --license-type=home
     environment:
-      # Set to your own address on the host; kept out of the public repo.
+      # Set in a local .env file.
       - INFLUXDB3_ENTERPRISE_LICENSE_EMAIL=${INFLUXDB3_LICENSE_EMAIL}
     volumes:
       - /opt/influxdb3/data:/var/lib/influxdb3/data

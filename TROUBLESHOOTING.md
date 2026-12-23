@@ -1,77 +1,50 @@
 # Troubleshooting Notes
 
-Problems I ran into running this lab: what I saw, what I checked, and what I changed. These are accounts of one setup, not universal fixes.
+A few problems that were interesting to solve.
 
-[Overview](README.md) · [Network](docs/network-and-access.md) · [Changelog](CHANGELOG.md)
+[Overview](README.md) · [Network](docs/network-and-access.md)
 
-## Backup uploads and internet drops
+## Internet drops during backups
 
-### What happened
+**Symptom.** The internet connection dropped several times over two months. The DSL modem froze and had to be restarted by hand. A backup limit of `30M` was supposed to keep upload capacity free.
 
-The internet dropped a handful of times over about two months. I have a WAN watchdog on OPNsense that restarts the PPPoE connection when it detects a failure, but that was not enough — the DrayTek modem itself was freezing, and I had to power-cycle it by hand.
+**The clue.** The log showed a failure fourteen minutes after a cloud backup had started.
 
-The DSL line's SNR margin was around 5.7 dB. I was running scheduled rclone backups to Backblaze B2 and had added `--bwlimit 30M` to leave upload capacity available. The drops kept happening anyway.
+**Cause.** In rclone, `30M` means 30 MiB (megabytes) per second, not megabits. That is about 250 Mbps on a line with 47 Mbps of upload, so the limit did nothing. [rclone documentation](https://rclone.org/docs/#bwlimit-bwtimetable)
 
-After the last one I went back to the watchdog log:
+**Fix.** The limit was set to `3.5M`, about 60% of the upload, and no further drops were recorded during the follow-up. As a safety net, a smart plug now restarts a frozen modem automatically.
 
-```text
-2026-05-29 08:14:03 ALL hosts unreachable
-```
+This supports an overloaded line as the explanation, but does not prove why the modem froze.
 
-The backup started at 08:00. The failure came fourteen minutes later, which made the upload worth investigating.
+## An access point that answered but would not join
 
-### What I found
+**Symptom.** A new UniFi access point had power and an address and answered pings. The controller, in another VLAN, showed it as an ordinary client.
 
-I had misread the flag. In rclone, `30M` means 30 **MiB per second**, not 30 megabits — roughly 250 Mbps against an upstream of about 47 Mbps. The limit was above the line's capacity, so it could not reserve any upload bandwidth. [rclone bandwidth documentation](https://rclone.org/docs/#bwlimit-bwtimetable)
+**Cause.** A shell on the access point showed that it was looking for its controller under the name `unifi`, which did not exist in DNS.
 
-### What changed
-
-I set `--bwlimit 3.5M` — about 29 Mbps, roughly 60% of the upstream — and watched the OPNsense traffic graphs through the next backup. Upload stayed near that level. No further drops were recorded during the follow-up described in my original notes.
-
-I also added a recovery path for the times the modem does freeze: the watchdog attempts a software restart first, and if that fails it calls a Home Assistant webhook that power-cycles the modem through a smart plug.
-
-The timing and the ineffective bandwidth limit made upload saturation a useful lead. The improvement after the change supports that explanation, but does not prove why the modem became unresponsive.
-
-What I took from it: check the units before replacing the hardware.
-
-## UniFi adoption across networks
-
-### What happened
-
-My U6 Plus access point died after a power cycle — solid white LED, no ping, no ARP entry, and no response to the reset button after twenty seconds of holding it. I got a refund and replaced it with a U7 Lite.
-
-The UniFi controller runs on the Servers VLAN and the access point sits on Management. In my setup, a replacement device did not have a working way to discover its controller across those networks.
-
-Moving the controller would have meant changing its proxy route, dashboard links and firewall rules. I kept it on Servers and investigated how the access point was looking for it.
-
-### What I found
-
-The U7 Lite came up on PoE, took an address and answered pings. In the controller it appeared as a generic client, not as an access point waiting to be adopted. Ping established basic reachability; it did not test controller discovery or the adoption connection.
-
-I opened a shell on the access point and found it trying to resolve the hostname `unifi`, with no DNS record to answer it. I pointed it at the controller directly:
+**Fix.** Pointing it to the controller solved the problem at once, and a DNS entry for the name was added:
 
 ```sh
 set-inform http://192.168.40.18:8080/inform
 ```
 
-It adopted immediately.
+## A proxy that changed the caller's address
 
-### What changed
+**Symptom.** The calendar on the private website stopped updating. The last saved copy stayed visible, so it took about a week to notice.
 
-I added a DNS override in Unbound for `unifi.localdomain` and set the matching inform-host override in the controller. Devices using that resolver can find the name; routing and firewall rules still control whether they can connect. My documented adoption procedure is to adopt a new device on the controller's VLAN first and move it to Management afterwards.
+**Cause.** Node-RED answered calendar requests only if they came from the web proxy. When traffic behind the proxy was encrypted, a small local Caddy proxy was placed in front of it. Node-RED now saw that proxy as the caller and refused with HTTP 403.
 
-This was a discovery problem during adoption. It is not evidence that an adopted access point loses its controller on every reboot, and DNS is only part of it — routing and firewall rules still have to allow the connection.
+**Fix.** The local proxy checks the original caller and passes the address on; Node-RED accepts only this combination. Requests from elsewhere are still refused.
 
-The takeaway: a successful ping was useful evidence, but it was only the first test.
+## A backup that left a service stopped
 
-## Caddy configuration and certificate storage
+**Symptom.** Immich was offline for most of a day after its daily backup had failed.
 
-A package upgrade removed the Cloudflare module from my early native installation, and later, recreating the Docker container without persistent storage threw away the certificates and the ACME account data.
+**Cause.** The container is stopped for its backup. This time the shutdown hung, and the backup job gave up after 20 minutes. The container was still running at that point, so the job left it alone. Ten minutes later the delayed shutdown was forced through, and nothing started the container again.
 
-The [Caddy notes](Caddy/Caddy.md#what-went-wrong) cover the move to Compose and to host directories that survive the container.
+**Fix.** It was started by hand, and the next backup ran normally. Why the shutdown hung is unknown; it was the only case in 206 backup logs.
 
-## Remote Virtual Desktop over the internet
+## More cases
 
-A VR connection from outside the house initially looked like a mobile-carrier problem. A WAN packet capture showed the connection attempts arriving. That moved the investigation back to my own NAT and firewall configuration, where I found three contributing faults.
-
-[Read the full case study](docs/virtual-desktop-remote-access.md). It describes a setup with internet-facing port forwards, which is deliberately separate from how the rest of the lab is reached.
+- [Remote VR access: three hidden faults behind one failed connection](docs/virtual-desktop-remote-access.md)
+- [Caddy: lost certificates, a lost module and a skipped check](Caddy/Caddy.md#what-went-wrong)
