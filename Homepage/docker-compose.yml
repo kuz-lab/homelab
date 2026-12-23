@@ -1,6 +1,7 @@
+# Simplified example. Set an exact image version instead of tracking "latest".
 services:
   homepage:
-    image: ghcr.io/gethomepage/homepage:latest
+    image: ghcr.io/gethomepage/homepage:${HOMEPAGE_VERSION:?set an exact version}
     container_name: homepage
     environment:
       HOMEPAGE_ALLOWED_HOSTS: "home.kuzlab.dev"

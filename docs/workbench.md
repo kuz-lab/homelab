@@ -1,82 +1,16 @@
-# Workbench — what I use it for
+# Workbench — what it does
 
-Workbench is my personal AI agent harness — a workspace for agents, tasks and their results. I build its web console and integrations with AI coding tools, then use them for my own projects and recurring work.
+Workbench is an AI agent harness built for this lab: a server that runs recurring jobs with AI models and keeps their results.
 
-Some tasks run regularly, such as reviewing incoming documents or researching products. Others start when I ask: comparing options or working through a development task. The console gives me a place to follow the work and return to its results.
+[AI agents](ai-agents.md) · [How Workbench works](workbench-internals.md) · [Overview](../README.md)
 
-## Documents and paperwork
-
-I use Paperless to keep my documents. Workbench helps organise what arrives in the inbox.
-
-A daily check prepares text from eligible documents. An agent suggests a useful title, tags, correspondent and document type. The integration checks those suggestions against the original document before applying anything.
-
-Clear cases can be handled under rules I have enabled. An uncertain date, a possible duplicate or a document that needs visual inspection stays for review. After an update, the integration reads back what Paperless actually saved.
-
-This leaves me with organised documents and a smaller set of cases that need a decision.
-
-## Receipts and budget questions
-
-Codex and Claude read receipt text independently. The integration compares their answers, checks the source text and looks for matching transactions.
-
-I get possible matches to review. Some expenses get a category in Actual Budget automatically, following rules I set up.
-
-Budget reviews run weekly, when significant changes need another look, or when I request one. I also use Workbench to compare purchases and subscriptions before deciding what to do.
-
-## Research and comparisons
-
-I also use Workbench for questions that benefit from revisiting sources and keeping the findings together.
-
-| Area | What the work produces |
+| Job | What happens |
 | --- | --- |
-| **Career research** | Vacancy observations and comparisons within a chosen scope, with source links and dates. |
-| **Product research** | Updates to a catalogue of products I use, including alternatives, exact variants and prices. |
-| **Market watch** | Saved snapshots of new and used asking prices for selected products and configurations. |
+| **Documents** | New documents in Paperless-ngx get a suggested title, tags and type. Clear cases are applied; uncertain ones wait for review. |
+| **Receipts** | Two models read each receipt independently. Code compares the readings and looks for the matching bank transaction. |
+| **Budget** | A weekly review points out unusual changes. |
+| **Research** | Products, prices and vacancies are compared, with sources and dates. |
+| **Release notes** | New application versions are checked for breaking changes before an [update](maintenance-and-security.md#updates). |
+| **Documentation** | Project documentation is checked for outdated statements and broken links. |
 
-Some research runs on a schedule. Larger comparisons can become individual assignments.
-
-Dates matter here. A saved comparison remains useful, but opening it today does not make its prices or listings current. The pages keep source dates visible so I can judge whether the material needs another look.
-
-## Security and home-lab reports
-
-Audit collects the state of the machines. Scheduled maintenance on Cubi applies permitted updates and checks the services and CVEs again. Workbench analyses what remains and suggests what to investigate next.
-
-I also use Workbench to review saved Zenarmor network reports and explain the findings.
-
-[How the Audit and maintenance cycle works](workbench-internals.md#audit-updates-and-remaining-cves)
-
-## Larger tasks with a small team
-
-For a larger assignment, I can ask Workbench to divide the work between agents.
-
-I describe the goal and what a useful result should contain. A planning step divides the task, individual agents work on their parts, and a final step brings the findings together.
-
-From the console, I can follow the stages and open an individual conversation if it needs my attention. The result comes back to the original assignment, alongside the criteria I set.
-
-I use the same interface for a single assistant when splitting the task would add little.
-
-## Data collection behind the pages
-
-Several parts of the workspace use ordinary collectors and calculations.
-
-| Area | What happens |
-| --- | --- |
-| **Fitness** | Garmin and TrainHeroic data is collected and used to calculate summaries for my private fitness pages. |
-| **Events** | Venue programmes become listings with source dates and coverage. A separate calendar connection helps me compare events with work commitments. |
-| **Home observation** | Selected Home Assistant states are checked for availability problems and changes that may need attention. |
-| **Infrastructure audit** | Scheduled checks collect information about the machines and services in the lab. |
-
-These processes provide useful information without calling a model for every update. An agent can then help with a specific question where interpretation adds value.
-
-## Working with the results
-
-The console separates current assignments, conversations, history and recurring workflows. I can see what is still running, what has produced an answer and what needs a decision.
-
-Work runs on the server, so my browser and Mac do not need to stay open. Results remain attached to their conversations, and I can continue from them later.
-
-Questions and problems needing my attention are sent promptly. Routine results and documentation updates are grouped into a daily digest.
-
-The part I keep developing is this connection between a request and a usable result: giving agents the right material, checking their work and making it easy to return to what they have done.
-
-**[How Workbench works — the console, agents and task execution](workbench-internals.md)**
-
-[Back to the home lab overview](../README.md)
+Jobs that only collect or calculate, such as device availability, run without a model.

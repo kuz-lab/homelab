@@ -1,12 +1,24 @@
-# Earlier firewall exports
+# Firewall policy
 
-These files preserve parts of an earlier firewall configuration. They are not the current policy or a complete backup for importing or restoring OPNsense. Their export dates were not recorded.
+Which network may reach what, summarised from the OPNsense rules of December 2026. Other traffic between these networks is blocked.
 
-- [firewall-rules.csv](firewall-rules.csv) is a compact summary.
-- [firewall-rules-recovery.csv](firewall-rules-recovery.csv) contains more fields, but its name does not make it a recovery backup.
+[Overview](../README.md) · [Network and access](../docs/network-and-access.md)
 
-The files also differ in their rules. For rule 1257, the summary limits SSH access to one host alias; the recovery-named file allows the Trusted network. Rule 4522 has broader protocol and port matching in the latter, which also omits rules 1269 and 1275 from the summary. Both files retain the earlier DNS setup.
+| From | To other internal networks | To the internet |
+| --- | --- | --- |
+| **Trusted** | Web applications through Caddy, DNS, Home Assistant, all IoT devices. Management interfaces of the hosts and the router only from one computer. | Everything |
+| **Servers** | IoT devices only from Home Assistant. Management interfaces only from the services that need them, such as Caddy and monitoring. | Web and time; a few more ports for single services, such as mail |
+| **IoT** | DNS, and Home Assistant on selected ports | Web and time; a few devices have extra ports for their cloud service |
+| **Guest** | DNS | Web and time |
+| **Management** | SSH from the jump host; metrics, security agents and sign-in | Web and time |
+| **Automation** | DNS, the web proxy and the security server | Web and time |
 
-I keep them as historical examples. The [Network and Access page](../docs/network-and-access.md) describes the current design.
+## How the rules are built
 
-[Back to the overview](../README.md)
+Every network follows the same order. The first matching rule decides:
+
+1. Allow what is needed, from one source to one destination and port.
+2. Block and log all other traffic to private addresses.
+3. Allow the internet, for most networks limited to web and time.
+
+Hosts and groups are defined as aliases, so an address changes in one place. DNS is one example: a single alias covers both servers.

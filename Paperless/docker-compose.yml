@@ -1,12 +1,11 @@
 # Paperless-ngx example with PostgreSQL, Redis, Tika and Gotenberg.
 # PostgreSQL and Redis use Docker-managed volumes. Application data, media,
 # import and export folders use the /opt/paperless host paths below.
-# In my setup, these paths and volumes live inside the Paperless LXC guest.
+# In the lab, these paths and volumes live inside the Paperless LXC container.
 #
-# Before using this example, adapt the paths and create docker-compose.env
-# beside this file with your local Paperless settings. Set PAPERLESS_DBPASS
-# to match POSTGRES_PASSWORD below, replacing CHANGEME with your own value.
-# The local environment file and real credentials are not included here.
+# Before use, adapt the paths, set PAPERLESS_VERSION and POSTGRES_PASSWORD in a
+# local .env file, and put further Paperless settings into .env.paperless.
+# Neither file belongs in Git.
 services:
   broker:
     image: docker.io/library/redis:8
@@ -21,10 +20,9 @@ services:
     environment:
       POSTGRES_DB: paperless
       POSTGRES_USER: paperless
-      # Secret: real value lives on the host. Must match PAPERLESS_DBPASS in docker-compose.env.
-      POSTGRES_PASSWORD: CHANGEME
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
   webserver:
-    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    image: ghcr.io/paperless-ngx/paperless-ngx:${PAPERLESS_VERSION:?set an exact version}
     restart: unless-stopped
     depends_on:
       - db
@@ -38,10 +36,11 @@ services:
       - /opt/paperless/media:/usr/src/paperless/media
       - /opt/paperless/export:/usr/src/paperless/export
       - /opt/paperless/consume:/usr/src/paperless/consume
-    env_file: docker-compose.env
+    env_file: .env.paperless
     environment:
       PAPERLESS_REDIS: redis://broker:6379
       PAPERLESS_DBHOST: db
+      PAPERLESS_DBPASS: ${POSTGRES_PASSWORD:?set in .env}
       PAPERLESS_TIKA_ENABLED: 1
       PAPERLESS_TIKA_GOTENBERG_ENDPOINT: http://gotenberg:3000
       PAPERLESS_TIKA_ENDPOINT: http://tika:9998

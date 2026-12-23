@@ -1,9 +1,8 @@
 # Grafana example. InfluxDB 3 is defined in influxdb3-compose.yml.
 # Configure the data source separately; this file does not provision it.
-# The former InfluxDB 2 definition is available in Git history.
 services:
   grafana:
-    image: grafana/grafana:13.1.0
+    image: grafana/grafana:${GRAFANA_VERSION:?set an exact version}
     container_name: grafana
     restart: unless-stopped
     ports:

@@ -29,6 +29,8 @@ logger:
   level: INFO
 
 api:
+  encryption:
+    key: !secret api_encryption_key
 
 ota:
   - platform: esphome
@@ -54,6 +56,7 @@ time:
     timezone: Europe/Berlin
 
 http_request:
+  # The example renderer uses plain HTTP. Enable verification for HTTPS sources.
   verify_ssl: false
   timeout: 60s
   watchdog_timeout: 90s
@@ -61,6 +64,7 @@ http_request:
 deep_sleep:
   id: deep_sleep_1
 
+# Disabled for this deep-sleep device. Review this before reusing the example.
 safe_mode:
   disabled: true
 
